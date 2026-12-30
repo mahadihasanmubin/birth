@@ -1,0 +1,6 @@
+{
+  "name": "For Tithi — Happy Birthday",
+  "description": "An interactive four-act birthday film and archival keepsake letter celebrating Taslima Sarkar Tithi's 19th birthday on 31 December 2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

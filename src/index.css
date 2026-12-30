@@ -1,0 +1,1352 @@
+@import "tailwindcss";
+
+:root {
+  /* Sunlit Ivory & Warm Sandstone Paper (Act 1 + Letter + Act 4 Dawn) */
+  --paper-0: #fff8ec;
+  --paper-1: #f7e4c5;
+  --paper-2: #e9c79f;
+
+  /* Portrait Accent Palette: Peacock Teal, Marigold Vermilion, Crimson, Temple Gold */
+  --teal-deep: #082f32;
+  --teal: #0f565b;
+  --teal-lift: #1b7e82;
+
+  --marigold: #eb6d2f;
+  --vermilion: #d44728;
+  --crimson: #a82038;
+  --crimson-deep: #6e1022;
+
+  --gold-1: #f4cb6a;
+  --gold-2: #c98821;
+  --ink: #3c1f1a;
+  --ink-body: #341f19;
+  --ink-soft: #754e41;
+  --cream: #fff7ea;
+  --hairline: rgba(15, 86, 91, 0.18);
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: #0a2022;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    color: var(--ink);
+  }
+}
+
+.font-display {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-script {
+  font-family: "Great Vibes", cursive;
+}
+
+/* ============================================================
+   SCENE CONTAINER
+   ============================================================ */
+.bday-scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* ============================================================
+   ACT 4 — CANVAS TREE
+   ============================================================ */
+.bday-tree {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+/* ============================================================
+   ACT 1 — THE INVITATION (Sunlit ivory, marigold glow, peacock teal ink)
+   ============================================================ */
+.bday-hero {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.bday-hero__bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    120% 88% at 50% 24%,
+    #fffaf0 0%,
+    var(--paper-0) 40%,
+    var(--paper-1) 76%,
+    var(--paper-2) 100%
+  );
+}
+
+.bday-hero__bg::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: min(82vw, 760px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(240, 146, 74, 0.36),
+    rgba(15, 98, 102, 0.12) 48%,
+    transparent 72%
+  );
+  filter: blur(8px);
+}
+
+/* Subtle painted corner floral accent wash matching the portrait */
+.bday-hero__wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 42% at 10% 90%, rgba(15, 94, 99, 0.16), transparent 70%),
+    radial-gradient(46% 38% at 92% 14%, rgba(226, 98, 42, 0.14), transparent 70%),
+    radial-gradient(40% 35% at 88% 88%, rgba(182, 34, 56, 0.1), transparent 70%);
+}
+
+.bday-hero__motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bday-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 214, 0.94),
+    rgba(244, 184, 96, 0.24) 55%,
+    transparent 74%
+  );
+  will-change: transform, opacity;
+}
+
+.bday-hero__header {
+  position: absolute;
+  top: clamp(28px, 8vh, 68px);
+  left: 0;
+  right: 0;
+  text-align: center;
+  padding: 0 24px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.bday-hero__date {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(12px, 1.8vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #0f565b;
+  text-shadow: 0 1px 10px rgba(255, 250, 240, 0.95);
+}
+
+.bday-hero__eyebrow {
+  margin-top: 6px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(19px, 3.3vw, 29px);
+  letter-spacing: 0.04em;
+  color: #9e2236;
+  text-shadow: 0 1px 10px rgba(255, 250, 240, 0.95);
+}
+
+/* Target heart */
+.bday-target-wrap {
+  position: absolute;
+  top: 34%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.bday-target {
+  position: relative;
+  width: clamp(118px, 24vw, 204px);
+  aspect-ratio: 100 / 92;
+  will-change: transform;
+  transform-origin: 50% 60%;
+}
+
+.bday-target__heart {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.bday-heart__glow {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 235%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(1);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(240, 128, 58, 0.52),
+    rgba(184, 34, 56, 0.18) 44%,
+    transparent 68%
+  );
+  filter: blur(5px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.bday-heart__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform-origin: 50% 60%;
+  filter: drop-shadow(0 12px 24px rgba(138, 22, 38, 0.36))
+    drop-shadow(0 3px 6px rgba(90, 16, 26, 0.28));
+  will-change: transform;
+}
+
+/* Bow + arrow rig */
+.bday-archery {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(104px, 16vw, 166px);
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  will-change: transform;
+  border-radius: 16px;
+}
+
+.bday-archery:active {
+  cursor: grabbing;
+}
+
+.bday-archery:focus-visible {
+  outline: 2px solid #0f565b;
+  outline-offset: 8px;
+}
+
+.bday-bow {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(56, 30, 14, 0.32));
+  overflow: visible;
+}
+
+.bday-aim {
+  position: absolute;
+  left: 50%;
+  bottom: 32%;
+  width: 2px;
+  height: 210%;
+  margin-left: -1px;
+  transform-origin: bottom center;
+  background: linear-gradient(
+    0deg,
+    rgba(201, 136, 33, 0.85) 0%,
+    rgba(15, 86, 91, 0.36) 52%,
+    transparent 82%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bday-arrow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  bottom: 36%;
+  width: 17.5%;
+  height: auto;
+  overflow: visible;
+  will-change: transform;
+  filter: drop-shadow(0 5px 7px rgba(56, 30, 14, 0.36));
+}
+
+.bday-arrow__wings {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+
+.bday-arrow__wings .wingL,
+.bday-arrow__wings .wingR {
+  transform-box: fill-box;
+}
+
+.wingL {
+  transform-origin: 88% 60%;
+  animation: flapL 2.6s ease-in-out infinite;
+}
+
+.wingR {
+  transform-origin: 12% 60%;
+  animation: flapR 2.6s ease-in-out infinite;
+}
+
+@keyframes flapL {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-11deg);
+  }
+}
+
+@keyframes flapR {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(11deg);
+  }
+}
+
+.bday-hero__footer {
+  position: absolute;
+  bottom: clamp(28px, 7.5vh, 62px);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 24px;
+  opacity: 0;
+}
+
+.bday-hero__hint {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(14px, 2.4vw, 19px);
+  letter-spacing: 0.12em;
+  color: #0e4f54;
+  text-align: center;
+}
+
+.bday-hero__skip {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #8f2234;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(143, 34, 52, 0.38);
+  padding: 4px 2px;
+  cursor: pointer;
+  transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+.bday-hero__skip:hover {
+  color: #0f565b;
+  border-color: #0f565b;
+}
+
+.bday-hero__skip:focus-visible {
+  outline: 2px solid #0f565b;
+  outline-offset: 4px;
+}
+
+/* ============================================================
+   ACT 2 — THE FLOOD (Marigold-vermilion into peacock teal burst)
+   ============================================================ */
+.bday-flood {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 140px;
+  height: 140px;
+  margin: -70px 0 0 -70px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 38% 32%,
+    #f28436 0%,
+    #c9382e 42%,
+    var(--teal) 82%,
+    var(--teal-deep) 100%
+  );
+  z-index: 5;
+  opacity: 0;
+  transform: scale(0.001);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* ============================================================
+   ACT 3 — THE WISH FIELD (Peacock Teal + Marigold & Crimson light)
+   ============================================================ */
+.bday-field {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(
+    120% 100% at 50% 8%,
+    #197378 0%,
+    var(--teal) 44%,
+    #0a3e42 80%,
+    var(--teal-deep) 100%
+  );
+  color: #fff8ec;
+}
+
+.bday-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(52px);
+  opacity: 0;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+.bday-blob--1 {
+  width: 58vmax;
+  height: 58vmax;
+  left: -18vmax;
+  top: -16vmax;
+  background: radial-gradient(circle, rgba(242, 125, 48, 0.72), transparent 62%);
+}
+
+.bday-blob--2 {
+  width: 48vmax;
+  height: 48vmax;
+  right: -14vmax;
+  top: 22vmax;
+  background: radial-gradient(circle, rgba(208, 48, 72, 0.62), transparent 64%);
+}
+
+.bday-blob--3 {
+  width: 52vmax;
+  height: 52vmax;
+  left: 24vmax;
+  bottom: -22vmax;
+  background: radial-gradient(circle, rgba(244, 203, 106, 0.45), transparent 66%);
+}
+
+.bday-fgrid {
+  position: absolute;
+  inset: -6%;
+  background-image: linear-gradient(rgba(244, 203, 106, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 203, 106, 0.06) 1px, transparent 1px);
+  background-size: clamp(38px, 7vw, 74px) clamp(38px, 7vw, 74px);
+  will-change: transform;
+}
+
+.bday-fvignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    128% 96% at 50% 44%,
+    transparent 48%,
+    rgba(4, 22, 24, 0.56) 100%
+  );
+}
+
+.bday-camera {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(4px, 1.2vh, 12px);
+  padding: 0 6vw;
+  text-align: center;
+  will-change: transform;
+}
+
+.bday-kEyebrow {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(16px, 3vw, 27px);
+  letter-spacing: 0.07em;
+  color: #f9dfa0;
+  opacity: 0;
+  transform: translateY(10px);
+  margin-bottom: clamp(2px, 1vh, 10px);
+}
+
+.bday-headline {
+  font-family: "Fraunces", Georgia, serif;
+  line-height: 0.94;
+}
+
+.bday-hl__line {
+  display: block;
+}
+
+.bday-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.14em 0.06em;
+  margin: -0.14em -0.06em;
+}
+
+.bday-hl__word {
+  display: inline-block;
+  font-weight: 900;
+  font-size: clamp(50px, 13.5vw, 152px);
+  letter-spacing: -0.025em;
+  color: #fff7ea;
+  text-shadow: 0 6px 34px rgba(5, 28, 30, 0.42), 0 2px 3px rgba(8, 38, 40, 0.48);
+}
+
+.bday-hl__ch {
+  display: inline-block;
+  will-change: transform;
+}
+
+.bday-uline {
+  width: clamp(150px, 36vw, 360px);
+  height: auto;
+  margin-top: clamp(4px, 1.4vh, 14px);
+  color: var(--gold-1);
+  filter: drop-shadow(0 2px 8px rgba(244, 178, 72, 0.55));
+}
+
+.bday-kSub {
+  margin-top: clamp(10px, 2.2vh, 22px);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(17px, 3.2vw, 28px);
+  letter-spacing: 0.04em;
+  color: #f8e9d2;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.bday-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 15vh;
+  background: #061d1f;
+  z-index: 3;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.bday-bar--top {
+  top: 0;
+}
+
+.bday-bar--bot {
+  bottom: 0;
+}
+
+/* ============================================================
+   THE HANDOFF BLOOM (Temple gold sunlight)
+   ============================================================ */
+.bday-bloom {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fffdf5 0%,
+    #fce9b6 30%,
+    rgba(240, 172, 74, 0.85) 55%,
+    rgba(235, 130, 62, 0) 74%
+  );
+  z-index: 8;
+  opacity: 0;
+  transform: scale(0.001);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* ============================================================
+   ACT 4 — HAND-LETTERED WISH + FRAMED PORTRAIT MEDALLION
+   ============================================================ */
+.bday-wish {
+  position: absolute;
+  left: 6%;
+  bottom: 9%;
+  max-width: 44%;
+  z-index: 6;
+  pointer-events: none;
+  color: var(--ink);
+  visibility: hidden;
+}
+
+.bday-wish.is-in {
+  visibility: visible;
+}
+
+.bday-wish::before {
+  content: "";
+  position: absolute;
+  inset: -24% -30% -26% -22%;
+  background: radial-gradient(
+    84% 98% at 34% 52%,
+    rgba(255, 250, 240, 0.94),
+    rgba(255, 248, 234, 0.66) 50%,
+    rgba(255, 248, 234, 0) 82%
+  );
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.bday-wish.is-in::before {
+  opacity: 1;
+}
+
+/* Portrait keepsake medallion matching her sari + temple gold border */
+.bday-wish__portrait-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.bday-wish__portrait {
+  width: clamp(66px, 7.2vw, 94px);
+  height: clamp(66px, 7.2vw, 94px);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid #c98821;
+  box-shadow:
+    0 0 0 4px rgba(15, 86, 91, 0.22),
+    0 10px 24px -6px rgba(48, 24, 16, 0.42);
+  background: #0f565b;
+  flex-shrink: 0;
+}
+
+.bday-wish__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.bday-wish__meta {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(12px, 1.45vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #0f565b;
+  text-shadow: 0 1px 2px #fffaf0, 0 0 8px rgba(255, 250, 240, 0.95);
+}
+
+.bday-wish__eyebrow {
+  margin-top: 2px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(15px, 2.2vw, 22px);
+  letter-spacing: 0.03em;
+  color: #9e2236;
+  text-shadow: 0 1px 2px #fffaf0, 0 0 8px rgba(255, 250, 240, 0.95);
+}
+
+.bday-wish__heroWrap {
+  position: relative;
+  display: inline-block;
+}
+
+.bday-wish__heroWrap::before {
+  content: "";
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  top: -26%;
+  bottom: -22%;
+  background: radial-gradient(
+    60% 70% at 46% 52%,
+    rgba(244, 198, 108, 0.46),
+    rgba(232, 104, 52, 0.18) 52%,
+    transparent 74%
+  );
+  filter: blur(14px);
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bday-wish__hero {
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: clamp(44px, 8vw, 88px);
+  line-height: 1.02;
+  margin: 0 0 0.02em;
+  background: linear-gradient(180deg, #df5c2c 0%, #b02236 52%, #7d1124 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(255, 252, 245, 0.98))
+    drop-shadow(0 2px 6px rgba(102, 18, 28, 0.38));
+  clip-path: inset(0 100% -28% -10%);
+  transform-origin: 8% 60%;
+}
+
+.bday-wish__name {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(20px, 2.8vw, 34px);
+  letter-spacing: -0.01em;
+  color: #0d4448;
+  text-shadow: 0 1px 2px #fffaf0, 0 0 10px rgba(255, 250, 240, 0.95);
+  margin-top: 2px;
+}
+
+.bday-wish__rule {
+  display: block;
+  width: clamp(60px, 13vw, 130px);
+  height: 1.5px;
+  margin: 12px 0 11px;
+  background: linear-gradient(90deg, var(--gold-2), rgba(201, 136, 33, 0));
+  transform-origin: left center;
+}
+
+.bday-wish__sub {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-style: italic;
+  font-size: clamp(14px, 1.85vw, 19px);
+  letter-spacing: 0.02em;
+  color: #46261d;
+  max-width: 34ch;
+  line-height: 1.46;
+  text-shadow: 0 1px 2px #fffaf0, 0 0 8px rgba(255, 250, 240, 0.98);
+}
+
+.bday-wish__cta {
+  margin-top: 20px;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: 999px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #fff9ee;
+  background: linear-gradient(135deg, #0f5f64 0%, #093b3f 100%);
+  border: 1px solid rgba(244, 203, 106, 0.58);
+  box-shadow: 0 10px 26px -10px rgba(8, 42, 46, 0.62);
+  cursor: pointer;
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out),
+    background 180ms var(--ease-out);
+}
+
+.bday-wish__cta:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #137076 0%, #0b474c 100%);
+  box-shadow: 0 14px 30px -10px rgba(8, 42, 46, 0.72);
+}
+
+.bday-wish__cta:focus-visible {
+  outline: 2px solid #0f565b;
+  outline-offset: 4px;
+}
+
+.bday-wish__portrait-row,
+.bday-wish__name,
+.bday-wish__rule,
+.bday-wish__sub,
+.bday-wish__cta {
+  opacity: 0;
+  transform: translateY(12px);
+  filter: blur(4px);
+  transition: opacity 0.8s ease, transform 0.9s var(--ease-out), filter 0.8s ease;
+}
+
+.bday-wish__rule {
+  transform: translateY(12px) scaleX(0.3);
+}
+
+.bday-wish.is-in .bday-wish__portrait-row {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+  transition-delay: 0.12s;
+}
+
+.bday-wish.is-in .bday-wish__name {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+  transition-delay: 1.05s;
+}
+
+.bday-wish.is-in .bday-wish__rule {
+  opacity: 1;
+  transform: translateY(0) scaleX(1);
+  transition-delay: 1.25s;
+}
+
+.bday-wish.is-in .bday-wish__sub {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+  transition-delay: 1.45s;
+}
+
+.bday-wish.is-in .bday-wish__cta {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+  transition-delay: 1.8s;
+}
+
+.bday-wish.is-in .bday-wish__hero {
+  animation: bdayWrite 1.2s cubic-bezier(0.62, 0.04, 0.24, 1) 0.35s forwards,
+    bdayWishBreath 4.2s ease-in-out 1.9s infinite;
+}
+
+.bday-wish.is-in .bday-wish__heroWrap::before {
+  animation: bdayHlin 0.8s ease 0.3s forwards,
+    bdayHlpulse 3.4s ease-in-out 1.7s infinite;
+}
+
+@keyframes bdayWrite {
+  from {
+    clip-path: inset(0 100% -28% -10%);
+  }
+  to {
+    clip-path: inset(0 -10% -28% -10%);
+  }
+}
+
+@keyframes bdayWishBreath {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.018);
+  }
+}
+
+@keyframes bdayHlin {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+}
+
+@keyframes bdayHlpulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .bday-wish {
+    left: 20px;
+    right: 20px;
+    bottom: 66px;
+    max-width: none;
+    text-align: center;
+  }
+  .bday-wish__portrait-row {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .bday-wish__rule {
+    margin: 10px auto 10px;
+    transform-origin: center;
+  }
+  .bday-wish__sub {
+    margin-inline: auto;
+  }
+  .bday-wish__cta {
+    margin-top: 14px;
+  }
+}
+
+/* ============================================================
+   FLOATING CONTROLS
+   ============================================================ */
+.bday-controls {
+  position: fixed;
+  right: 20px;
+  bottom: 18px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bday-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #0e4c50;
+  background: rgba(255, 249, 238, 0.88);
+  border: 1px solid rgba(15, 86, 91, 0.28);
+  box-shadow: 0 6px 18px -8px rgba(10, 44, 48, 0.34);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms var(--ease-out), transform 180ms var(--ease-out),
+    opacity 320ms ease;
+}
+
+.bday-ctrl-btn:hover {
+  background: rgba(255, 253, 246, 0.98);
+  transform: translateY(-1px);
+}
+
+.bday-ctrl-btn:focus-visible {
+  outline: 2px solid #0f565b;
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   FILM LENS — Procedural grain + soft vignette
+   ============================================================ */
+.bday-grade {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.bday-grade__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    125% 95% at 50% 42%,
+    transparent 56%,
+    rgba(28, 34, 30, 0.14) 84%,
+    rgba(12, 24, 24, 0.28) 100%
+  );
+  mix-blend-mode: multiply;
+}
+
+.bday-grade__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ============================================================
+   ARCHIVAL LETTER MODAL (Painterly sunlit ivory & teal)
+   ============================================================ */
+.letter-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3.5vw, 36px);
+  background: rgba(8, 30, 32, 0.64);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: letterFadeIn 320ms var(--ease-out) forwards;
+}
+
+.letter-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  max-height: calc(100vh - 28px);
+  overflow-y: auto;
+  background: linear-gradient(165deg, #fffcf5 0%, #faf0de 68%, #f3e2c6 100%);
+  color: var(--ink-body);
+  border: 1px solid rgba(201, 136, 33, 0.35);
+  box-shadow:
+    0 34px 92px -24px rgba(5, 22, 24, 0.62),
+    0 8px 24px -10px rgba(15, 86, 91, 0.22);
+  animation: letterRise 420ms var(--ease-out) forwards;
+}
+
+.letter-sheet::-webkit-scrollbar {
+  width: 6px;
+}
+
+.letter-sheet::-webkit-scrollbar-thumb {
+  background: rgba(15, 86, 91, 0.28);
+}
+
+.letter-dropcap::first-letter {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 3.6rem;
+  font-weight: 700;
+  line-height: 0.82;
+  float: left;
+  margin-right: 10px;
+  margin-top: 4px;
+  color: #0f565b;
+}
+
+@keyframes letterFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes letterRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ============================================================
+   CUTE AMBIENT ANIMATIONS (Butterflies, Fireflies, Tap Bursts)
+   ============================================================ */
+.cute-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cute-firefly {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8d6 0%, #f4cb6a 45%, rgba(244, 203, 106, 0) 75%);
+  box-shadow: 0 0 12px 2px rgba(244, 203, 106, 0.55);
+  animation: fireflyFloat ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes fireflyFloat {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translate(0, 0) scale(0.8);
+  }
+  45% {
+    opacity: 0.95;
+    transform: translate(12px, -22px) scale(1.25);
+  }
+  75% {
+    opacity: 0.55;
+    transform: translate(-10px, -10px) scale(0.95);
+  }
+}
+
+.cute-butterfly-path {
+  position: absolute;
+  animation: butterflyDrift ease-in-out infinite;
+  will-change: transform;
+  filter: drop-shadow(0 4px 6px rgba(48, 20, 12, 0.22));
+}
+
+.cute-butterfly-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bf-wing-l,
+.bf-wing-r {
+  transform-box: fill-box;
+}
+
+.bf-wing-l {
+  transform-origin: 95% 50%;
+  animation: bfFlapL 0.42s ease-in-out infinite alternate;
+}
+
+.bf-wing-r {
+  transform-origin: 5% 50%;
+  animation: bfFlapR 0.42s ease-in-out infinite alternate;
+}
+
+@keyframes bfFlapL {
+  from {
+    transform: scaleX(1) rotate(0deg);
+  }
+  to {
+    transform: scaleX(0.32) rotate(-8deg);
+  }
+}
+
+@keyframes bfFlapR {
+  from {
+    transform: scaleX(1) rotate(0deg);
+  }
+  to {
+    transform: scaleX(0.32) rotate(8deg);
+  }
+}
+
+@keyframes butterflyDrift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-6deg);
+  }
+  25% {
+    transform: translate(28px, -26px) rotate(10deg);
+  }
+  50% {
+    transform: translate(56px, -6px) rotate(-4deg);
+  }
+  75% {
+    transform: translate(22px, 18px) rotate(-12deg);
+  }
+}
+
+/* Interactive tap petal/sparkle burst over the tree */
+.tap-burst-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tap-bloom-particle {
+  position: absolute;
+  pointer-events: none;
+  font-size: 16px;
+  line-height: 1;
+  animation: tapBloomFly 900ms cubic-bezier(0.16, 0.84, 0.34, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes tapBloomFly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.45) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15)
+      rotate(var(--tr));
+  }
+}
+
+/* Act 4 secondary button beside Read Letter */
+.bday-wish__actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.bday-wish__cta {
+  margin-top: 0;
+}
+
+.bday-wish__cta--ghost {
+  background: rgba(255, 249, 238, 0.9);
+  color: #0f565b;
+  border: 1px solid rgba(15, 86, 91, 0.38);
+  box-shadow: 0 8px 20px -10px rgba(8, 42, 46, 0.35);
+}
+
+.bday-wish__cta--ghost:hover {
+  background: #fffdf6;
+  color: #083b3f;
+}
+
+.bday-wish.is-in .bday-wish__actions {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+  transition-delay: 1.75s;
+}
+
+.bday-wish__actions {
+  opacity: 0;
+  transform: translateY(12px);
+  filter: blur(4px);
+  transition: opacity 0.8s ease, transform 0.9s var(--ease-out), filter 0.8s ease;
+}
+
+@media (max-width: 768px) {
+  .bday-wish__actions {
+    justify-content: center;
+    margin-top: 14px;
+  }
+}
+
+/* ============================================================
+   PUZZLE & MINI-GAME ANIMATIONS
+   ============================================================ */
+.memory-card {
+  perspective: 700px;
+}
+
+.memory-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 380ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.memory-card.is-flipped .memory-card__inner {
+  transform: rotateY(180deg);
+}
+
+.memory-card__front,
+.memory-card__back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.memory-card__back {
+  transform: rotateY(180deg);
+}
+
+.candle-flame {
+  transform-origin: 0px 10px;
+  animation: candleFlicker 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes candleFlicker {
+  from {
+    transform: scale(1, 1) rotate(-2deg);
+  }
+  to {
+    transform: scale(0.92, 1.1) rotate(2.5deg);
+  }
+}
+
+.candle-smoke {
+  animation: smokeRise 1.6s ease-out forwards;
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.75;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+}
+
+.cake-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cakePop 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes cakePop {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.6) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.2) translateY(-6px);
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .bday-hero,
+  .bday-flood,
+  .bday-field,
+  .bday-bloom,
+  .cute-ambient {
+    display: none !important;
+  }
+  .bday-wish {
+    visibility: visible !important;
+  }
+  .bday-wish__portrait-row,
+  .bday-wish__name,
+  .bday-wish__rule,
+  .bday-wish__sub,
+  .bday-wish__actions,
+  .bday-wish__cta {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .bday-wish__hero {
+    clip-path: none !important;
+  }
+  .bday-wish.is-in .bday-wish__hero {
+    animation: none !important;
+  }
+  .wingL,
+  .wingR,
+  .candle-flame,
+  .cake-sparkle {
+    animation: none !important;
+  }
+}
